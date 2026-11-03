@@ -41,7 +41,7 @@
     display: grid;
     gap: 7mm 8mm;
     grid-template-columns: 30% 26% 1fr;
-    grid-template-rows: auto 1fr 30%;
+    grid-template-rows: auto 1fr var(--furniture-row, 30%);
     grid-template-areas:
       "head plan palette"
       "mats plan scenes"
@@ -185,6 +185,11 @@
   /* White backgrounds on photos melt into the paper */
   .blend { mix-blend-mode: multiply; }
 
+  /* board.html?export: the sheet at true size with no desk, for the PNG export */
+  .export body { background: var(--paper); }
+  .export .stage { padding: 0; }
+  .export .board { box-shadow: none; }
+
   @media print {
     html, body { background: var(--paper); }
     .stage { padding: 0; height: auto !important; }
@@ -194,7 +199,7 @@
 </head>
 <body>
 <main class="stage">
-  <article class="board {{BOARD_CLASS}}">
+  <article class="board {{BOARD_CLASS}}" style="--furniture-row: {{FURNITURE_ROW}}">
     <header class="head">
       <p class="project">{{PROJECT}}</p>
       <h1>{{TITLE}}</h1>
@@ -210,6 +215,10 @@
 <script>
   // Shrink the sheet to fit the window on screen. Printing uses its true size.
   (function () {
+    if (location.search.indexOf("export") !== -1) {
+      document.documentElement.className = "export";
+      return;
+    }
     var stage = document.querySelector(".stage");
     var board = document.querySelector(".board");
     function fit() {

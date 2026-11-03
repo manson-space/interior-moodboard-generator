@@ -9,7 +9,16 @@ An [Agent Skill](https://agentskills.io) that turns a client brief into a printa
 ## What you get
 
 - `board/spec.json` holds the design decisions: palette, materials, furniture and scenes.
-- `board/board.html` is the finished board as one self-contained file. Open it in any browser, and press Cmd+P (Ctrl+P on Windows) to save it as a PDF.
+- The finished board, in the formats you ask for:
+
+| Format | File | Notes |
+|---|---|---|
+| HTML | `board.html` | Always made. One self-contained file that opens in any browser. |
+| PDF | `board.pdf` | A3 landscape, printed from the HTML by Chrome, Edge, Brave or Chromium |
+| PNG | `board.png` | 3176 × 2246 px, made the same way |
+| PPTX | `board.pptx` | One editable A3 slide for PowerPoint, Keynote or Google Slides; every element is its own shape |
+
+PDF and PNG need one of those browsers installed. Without one, open `board.html` and print it to PDF yourself.
 
 How complete the board is depends on your platform:
 
@@ -41,7 +50,7 @@ It will ask about anything missing, write the spec, make or collect the images, 
 You can also build a board yourself from a spec:
 
 ```bash
-python3 interior-moodboard/scripts/compose.py examples/office-warm-minimal/spec.json
+python3 interior-moodboard/scripts/compose.py examples/office-warm-minimal/spec.json --format pdf,png,pptx
 ```
 
 ## Contributing

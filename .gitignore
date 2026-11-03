@@ -7,7 +7,7 @@
 *.p12
 
 # Boards built while testing. Commit a spec, not its output.
-examples/*/board.html
+examples/*/board.*
 /board/
 **/assets/*.png
 **/assets/*.jpg

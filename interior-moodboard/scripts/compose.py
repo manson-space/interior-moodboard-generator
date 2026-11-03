@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Build a printable interior mood board from a board spec.
 
-    python3 compose.py board/spec.json [-o board/board.html]
+    python3 compose.py board/spec.json [--format html,pdf,png,pptx] [-o board/board.html]
 
 Standard library only and no network access, so it runs in locked-down
 sandboxes. Image paths in the spec are read relative to the spec file and
 embedded into the page, so the finished board.html is a single file that can
 be shared, opened anywhere or printed to PDF.
+
+board.html is always written. PDF and PNG are printed from it by a local
+Chrome, Edge, Brave or Chromium (export_browser.py); PPTX is an editable
+PowerPoint slide (export_pptx.py).
 
 Slots without an image still render: material samples are drawn in code from
 their texture and colour, and scenes and furniture show a placeholder.
@@ -26,7 +30,17 @@ import struct
 import sys
 from pathlib import Path
 
-TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "board.html"
+SCRIPTS = Path(__file__).resolve().parent
+TEMPLATE = SCRIPTS.parent / "templates" / "board.html"
+FORMATS = ("html", "pdf", "png", "pptx")
+
+# Sheet geometry in mm. templates/board.html and export_pptx.py use the same grid.
+SHEET_W, SHEET_H = 420, 297
+PAD_TOP, PAD_SIDE, PAD_BOTTOM = 13, 14, 11
+COL_GAP, ROW_GAP = 8, 7
+COLUMNS = (0.30, 0.26)        # first two columns, as shares of the inner width
+FURNITURE_ROW = (45, 82)      # smallest and largest height of the furniture row
+FURNITURE_GAP = 5
 
 LIMITS = {"palette": 6, "materials": 8, "scenes": 6, "furniture": 6}
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
@@ -105,6 +119,23 @@ def image_size(data: bytes) -> tuple[int, int] | None:
     return None
 
 
+def furniture_grow(aspect: float) -> float:
+    """Share of the furniture row for an image of this width/height, so a sofa outsizes a pouf."""
+    return min(max(aspect, 0.6), 2.2)
+
+
+def furniture_row_mm(aspects: list[float]) -> float:
+    """Furniture row height: just tall enough for the tallest piece at its share of the width.
+    Height it doesn't need goes to the materials above."""
+    if not aspects:
+        return FURNITURE_ROW[0]
+    row_w = (SHEET_W - 2 * PAD_SIDE) * sum(COLUMNS) + COL_GAP
+    usable = row_w - (len(aspects) - 1) * FURNITURE_GAP
+    grows = [furniture_grow(a) for a in aspects]
+    tallest = max(usable * g / sum(grows) / a for g, a in zip(grows, aspects))
+    return min(max(tallest + 7, FURNITURE_ROW[0]), FURNITURE_ROW[1])
+
+
 def load_spec(path: Path) -> dict:
     try:
         spec = json.loads(path.read_text(encoding="utf-8"))
@@ -139,6 +170,7 @@ class Composer:
         self.base = base
         self.missing: list[str] = []  # slots still waiting for an image
         self.notes: list[str] = []    # other problems worth reporting
+        self.furniture_aspects: list[float] = []
         self._ids = 0
 
     def load(self, rel: str | None, slot: str) -> tuple[str, tuple[int, int] | None] | None:
@@ -305,18 +337,18 @@ class Composer:
         for piece in pieces:
             name = piece.get("name") or "Furniture"
             loaded = self.load(piece.get("image"), f"furniture: {name}")
-            # Wider images get a wider share of the row, so a sofa outsizes a pouf.
-            grow = 1.0
+            aspect = 1.0
             if loaded:
                 src, size = loaded
                 if size and size[1]:
-                    grow = min(max(size[0] / size[1], 0.6), 2.2)
+                    aspect = size[0] / size[1]
                 face = f'<img class="blend" src="{src}" alt="{esc(name)}">'
             else:
                 if not piece.get("image"):
                     self.missing.append(f"furniture: {name}")
                 face = '<div class="todo"><span>Image to add</span></div>'
-            out.append(f'<figure class="piece" style="flex-grow:{grow:.2f}">{face}'
+            self.furniture_aspects.append(aspect)
+            out.append(f'<figure class="piece" style="flex-grow:{furniture_grow(aspect):.2f}">{face}'
                        f'<figcaption>{esc(name)}</figcaption></figure>')
         return "".join(out)
 
@@ -324,8 +356,14 @@ class Composer:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build a printable mood board from a board spec.")
     parser.add_argument("spec", type=Path, help="path to spec.json")
+    parser.add_argument("-f", "--format", default="html",
+                        help="comma-separated list of html, pdf, png, pptx (board.html is always written)")
     parser.add_argument("-o", "--out", type=Path, help="output file (default: board.html next to the spec)")
     args = parser.parse_args()
+    formats = [f.strip().lower().lstrip(".") for f in args.format.split(",") if f.strip()]
+    unknown = [f for f in formats if f not in FORMATS]
+    if unknown:
+        sys.exit(f"Unknown format: {', '.join(unknown)}. Choose from {', '.join(FORMATS)}.")
 
     spec = load_spec(args.spec)
     composer = Composer(args.spec.parent)
@@ -344,6 +382,7 @@ def main() -> None:
         "FURNITURE": composer.furniture(spec.get("furniture") or []),
         "BOARD_CLASS": "" if plan else "no-plan",
     }
+    fills["FURNITURE_ROW"] = f"{furniture_row_mm(composer.furniture_aspects):.1f}mm"
     # One pass, so text from the spec can never be read as a placeholder.
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: fills.get(m.group(1), m.group(0)),
                   TEMPLATE.read_text(encoding="utf-8"))
@@ -357,6 +396,25 @@ def main() -> None:
         print("Slots still without an image:")
         for slot in composer.missing:
             print(f"  - {slot}")
+
+    # The exporters sit next to this file; -I and other launchers may leave it off sys.path.
+    sys.path.insert(0, str(SCRIPTS))
+    for fmt in dict.fromkeys(formats):
+        target = out.with_suffix(f".{fmt}")
+        if fmt == "pptx":
+            from export_pptx import write_pptx
+            notes = write_pptx(spec, args.spec.parent, target)
+            print(f"PowerPoint written to {target}")
+            for note in notes:
+                print(f"Note: {note}")
+        elif fmt in ("pdf", "png"):
+            from export_browser import export
+            error = export(out, target, fmt)
+            if error:
+                print(f"Could not make the {fmt.upper()}: {error}. Open {out.name} in a browser "
+                      f"and {'print it to PDF' if fmt == 'pdf' else 'take a screenshot'} instead.")
+            else:
+                print(f"{fmt.upper()} written to {target}")
 
 
 if __name__ == "__main__":

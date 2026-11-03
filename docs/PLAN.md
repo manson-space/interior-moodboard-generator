@@ -40,6 +40,10 @@ Brief ─► Spec (the host AI) ─► Images (host's own tool, or fallbacks) �
    | Claude Code, claude.ai | None | Draft: user photos, code-drawn samples, optional SVG line drawings, and a prompt pack for any image tool |
 
 4. **Compose.** `scripts/compose.py` embeds every image into one self-contained `board.html`. Slots without an image still render: materials are drawn in code, and scenes and furniture show tidy placeholders. Furniture shot on white blends into the paper through CSS `mix-blend-mode: multiply`, so no background-removal step is needed.
+5. **Export.** The skill asks which formats the user wants, and `--format` produces them:
+   - **HTML:** always made.
+   - **PDF and PNG:** printed from the HTML by a local Chrome, Edge, Brave or Chromium running headless, with a throwaway profile (`export_browser.py`).
+   - **PPTX:** one editable A3 slide written with the standard library (`export_pptx.py`). Drawn samples become PNG textures (`textures.py`), and the fonts are Georgia and Arial so it looks the same everywhere.
 
 **Floor plans only ever come from the user.** The skill never generates or draws one.
 
@@ -52,7 +56,11 @@ interior-moodboard/          the skill users install
 │  ├─ spec-schema.json       board spec format
 │  ├─ styles.md              style recipes: palette, materials, furniture, lighting
 │  └─ image-prompts.md       prompt patterns for each slot
-├─ scripts/compose.py        spec + images → board.html
+├─ scripts/
+│  ├─ compose.py             spec + images → board.html, plus any other formats asked for
+│  ├─ export_browser.py      PDF and PNG via a local headless browser
+│  ├─ export_pptx.py         editable PowerPoint slide
+│  └─ textures.py            drawn material samples as PNG, for PowerPoint
 └─ templates/board.html      A3 landscape layout
 examples/                    sample specs for testing
 docs/PLAN.md                 this file

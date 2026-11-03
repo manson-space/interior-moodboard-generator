@@ -1,6 +1,6 @@
 ---
 name: interior-moodboard
-description: Create an interior design mood board from a client brief, laid out on one printable A3 page with concept text, colour palette, material samples, floor plan, inspiration photos and furniture pieces. Use when someone asks for a mood board, material board, concept board or design direction for an office, home, shop, restaurant or hotel. Needs no API key. It uses the platform's own image generator when there is one, and the user's photos plus code-drawn samples when there isn't.
+description: Create an interior design mood board from a client brief, laid out on one A3 page with concept text, colour palette, material samples, floor plan, inspiration photos and furniture pieces, delivered as HTML, PDF, PNG or an editable PowerPoint slide. Use when someone asks for a mood board, material board, concept board or design direction for an office, home, shop, restaurant or hotel. Needs no API key. It uses the platform's own image generator when there is one, and the user's photos plus code-drawn samples when there isn't.
 ---
 
 # Interior mood board
@@ -24,8 +24,16 @@ Ask at most one round of questions, and only for what's missing:
 - **Direction:** style or mood words, colours to use or avoid, and brand colours.
 - **Must-haves:** materials, furniture or features they insist on.
 - **Inputs:** a floor plan, photos of the site, reference images they like, and products already chosen.
+- **Format:** which files they want. More than one is fine:
 
-If the user says "just go", choose sensible defaults and say which ones you chose.
+  | Format | Good for |
+  |---|---|
+  | HTML | A page to open in any browser. Always made, since the others are built from it. |
+  | PDF | Printing, email and client presentations |
+  | PNG | An image for chat apps and social posts |
+  | PPTX | An editable slide for PowerPoint, Keynote or Google Slides, where every element can be moved |
+
+If the user says "just go", choose sensible defaults and say which ones you chose. The default format is PDF, plus HTML.
 
 ## 2. Write the spec
 
@@ -66,14 +74,20 @@ Don't pretend to generate photos.
 
 ## 4. Build the board
 
+Pass the formats the user chose:
+
 ```bash
-python3 <this skill's folder>/scripts/compose.py board/spec.json
+python3 <this skill's folder>/scripts/compose.py board/spec.json --format pdf,pptx
 ```
 
-It writes `board/board.html` and lists any slots still without an image. If Python isn't available, fill `templates/board.html` by hand. Follow the markup that `compose.py` would produce.
+It always writes `board/board.html`, then `board.pdf`, `board.png` or `board.pptx` as asked, and lists any slots still without an image.
+
+- **PDF and PNG** are printed from the HTML by Chrome, Edge, Brave or Chromium, if one is installed. If none is found (common in cloud sandboxes), say so. The user can open `board.html` in a browser and print it to PDF or take a screenshot. You can also make the PDF with the platform's own tools, if it has them.
+- **PPTX** works anywhere. It uses Georgia and Arial so it looks the same on every computer. SVG and WebP images can't go into PowerPoint; they appear as placeholders, and the script says which.
+- **If Python isn't available,** fill `templates/board.html` by hand, following the markup `compose.py` would produce.
 
 ## 5. Hand over
 
-- **Share `board/board.html`.** Tell the user to open it in a browser and print to PDF; the page is set up for A3 landscape.
+- **Share each file the user asked for.** The PDF and PPTX are A3 landscape.
 - **Say what's still missing,** and how to fill it.
 - **Offer one-slot changes,** for example "warmer lounge photo" or "swap the sofa for a sectional". To make one: update that slot in the spec, regenerate only that image, and rebuild.
