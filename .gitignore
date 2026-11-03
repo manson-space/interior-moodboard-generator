@@ -1,0 +1,22 @@
+# Credentials and account links never belong in this repo.
+.env
+.env.*
+.vercel/
+*.pem
+*.key
+*.p12
+
+# Boards built while testing. Commit a spec, not its output.
+examples/*/board.html
+/board/
+**/assets/*.png
+**/assets/*.jpg
+**/assets/*.jpeg
+**/assets/*.webp
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local editor and agent settings
+.claude/

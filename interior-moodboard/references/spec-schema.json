@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interior mood board spec",
+  "description": "What scripts/compose.py reads. Image paths are relative to the spec file, usually assets/<name>.",
+  "type": "object",
+  "required": ["title", "palette"],
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "Small line above the title, such as the client or space name."
+    },
+    "title": { "type": "string" },
+    "concept": {
+      "type": "string",
+      "description": "40-80 words on why these choices suit this client. A blank line starts a new paragraph."
+    },
+    "style": {
+      "type": "string",
+      "description": "The recipe used from references/styles.md. Kept for the record; not shown on the board."
+    },
+    "palette": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/colour" }
+    },
+    "materials": {
+      "type": "array",
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/material" }
+    },
+    "materials_flatlay": {
+      "type": "object",
+      "description": "One photo of all the samples together. When it has an image, it replaces the drawn sample tiles.",
+      "properties": {
+        "prompt": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    },
+    "floor_plan": {
+      "type": "object",
+      "description": "Only ever the user's own plan.",
+      "properties": {
+        "image": { "type": "string" },
+        "caption": { "type": "string" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/scene" }
+    },
+    "furniture": {
+      "type": "array",
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/piece" }
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "texture": {
+      "enum": ["wood", "fluted", "marble", "terrazzo", "stone", "concrete", "fabric", "boucle", "leather", "carpet", "metal", "paint"],
+      "description": "How compose.py draws a sample when there is no photo of it."
+    },
+    "colour": {
+      "type": "object",
+      "required": ["name", "hex"],
+      "properties": {
+        "name": { "type": "string" },
+        "hex": { "$ref": "#/$defs/hex" },
+        "texture": {
+          "$ref": "#/$defs/texture",
+          "description": "Optional. Draw the palette circle as this material instead of a flat colour."
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": ["name", "texture", "hex"],
+      "properties": {
+        "name": { "type": "string" },
+        "finish": { "type": "string", "description": "Such as honed, matt lacquer or brushed." },
+        "texture": { "$ref": "#/$defs/texture" },
+        "hex": { "$ref": "#/$defs/hex" },
+        "image": { "type": "string" }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "description": "The area shown, such as Client lounge." },
+        "prompt": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    },
+    "piece": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "prompt": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    }
+  }
+}

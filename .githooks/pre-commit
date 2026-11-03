@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Blocks commits that would add credentials, account links or personal paths.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+set -euo pipefail
+
+fail=0
+
+# Files that must never be committed, whatever they contain.
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  case "$file" in
+    .env | .env.* | */.env | */.env.* | .vercel/* | */.vercel/* | *.pem | *.key | *.p12)
+      echo "blocked file: $file"
+      fail=1
+      ;;
+  esac
+done <<< "$(git diff --cached --name-only --diff-filter=ACMR)"
+
+# Added lines that look like keys, tokens or personal paths.
+# Matches are reported by file only, so a leaked value is never printed.
+patterns=(
+  'AIza[0-9A-Za-z_-]{35}'              # Google / Gemini API key
+  'sk-[A-Za-z0-9_-]{20,}'              # OpenAI or Anthropic key
+  'xai-[A-Za-z0-9]{20,}'               # xAI key
+  'gh[pousr]_[A-Za-z0-9]{36}'          # GitHub token
+  'github_pat_[A-Za-z0-9_]{20,}'       # GitHub fine-grained token
+  'AKIA[0-9A-Z]{16}'                   # AWS access key
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----' # private key block
+  '/Use[r]s/[A-Za-z]'                  # absolute macOS home path
+)
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  added=$(git diff --cached -U0 --no-color -- "$file" | grep '^+' | grep -v '^+++' || true)
+  for pattern in "${patterns[@]}"; do
+    if printf '%s\n' "$added" | grep -qE -- "$pattern"; then
+      echo "possible secret or personal path in $file (pattern: $pattern)"
+      fail=1
+    fi
+  done
+done <<< "$(git diff --cached --name-only --diff-filter=ACMR)"
+
+if [ "$fail" -ne 0 ]; then
+  echo "Commit blocked. This repo must never contain keys, tokens, account links or personal paths."
+  exit 1
+fi
