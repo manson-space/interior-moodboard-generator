@@ -15,19 +15,21 @@ One prompt per slot. Fill the `{braces}` from the spec, and save each result int
 ## Material flat-lay
 
 - **File:** `materials-flatlay.png`
-- **Shape:** portrait, 4:5
+- **Shape:** portrait 4:5 when the board has a floor plan; landscape 3:2 when it doesn't, because the materials area is wider then.
 
 ```text
-Top-down flat lay photograph of interior material samples on a plain white surface: {material list with colours and finishes}. Samples overlap slightly like a designer's material board, arranged loosely in a cluster with white space around it. Soft daylight from the top left, gentle natural shadows, true-to-life textures. No text, no labels, no hands, no other objects.
+Top-down flat lay photograph of interior material samples: {material list with colours and finishes}. Samples overlap slightly like a designer's material board, arranged loosely in one cluster. {transparent background | pure white #FFFFFF background}. Soft daylight from the top left, true-to-life textures. No text, no labels, no hands, no other objects.
 ```
+
+Use a transparent background when the tool supports it, so the samples sit straight on the board like cut-outs. Image tools rarely return true white; light grey shows up as a box on the page.
 
 ## Furniture piece
 
 - **File:** `furniture-{n}.png`, numbered in spec order starting at 1
-- **Shape:** square, 1:1
+- **Shape:** match the piece. Use landscape 3:2 for sofas, desks, benches and tables, and square 1:1 for chairs, poufs and lamps. The board gives wider images more room, so a sofa ends up larger than a pouf.
 
 ```text
-Studio product photograph of a {piece name}: {form, material and colour details}. Three-quarter front view, the whole piece in frame and centred, {transparent background | pure white background}. Soft even studio light, faint contact shadow. No props, no text.
+Studio product photograph of a {piece name}: {form, material and colour details}. Three-quarter front view, the whole piece in frame and centred with only a small margin, {transparent background | pure white background}. Soft even studio light, faint contact shadow. No props, no text.
 ```
 
 Use a transparent background when the tool supports it; Codex `image_gen` does. Otherwise use pure white, never grey or off-white, so the board can blend it away.

@@ -4,37 +4,124 @@
   "style": "Warm minimal",
   "concept": "A calm, tactile workplace that feels closer to a private residence than an office. Natural oak and honed stone set a warm base, soft bouclé and cognac leather invite people to linger, and brushed brass adds a quiet note of polish. Planting and warm concealed lighting keep every zone relaxed and welcoming for clients.",
   "palette": [
-    { "name": "Calacatta", "hex": "#EDEBE8", "texture": "marble" },
-    { "name": "Natural oak", "hex": "#C49A6C", "texture": "wood" },
-    { "name": "Warm ivory", "hex": "#E4DDD3" },
-    { "name": "Soft grey", "hex": "#A9A8A4" }
+    {
+      "name": "Calacatta",
+      "hex": "#EDEBE8",
+      "texture": "marble"
+    },
+    {
+      "name": "Natural oak",
+      "hex": "#C49A6C",
+      "texture": "wood"
+    },
+    {
+      "name": "Warm ivory",
+      "hex": "#E4DDD3"
+    },
+    {
+      "name": "Soft grey",
+      "hex": "#A9A8A4"
+    }
   ],
   "materials": [
-    { "name": "Oak veneer", "finish": "Matt lacquer", "texture": "wood", "hex": "#B9895A" },
-    { "name": "Fluted oak panel", "finish": "Wall cladding", "texture": "fluted", "hex": "#A87A4E" },
-    { "name": "Calacatta marble", "finish": "Honed", "texture": "marble", "hex": "#EEECE9" },
-    { "name": "Terrazzo", "finish": "Honed", "texture": "terrazzo", "hex": "#B7B1A8" },
-    { "name": "Herringbone wool", "finish": "Upholstery", "texture": "fabric", "hex": "#CFCBC4" },
-    { "name": "Cognac leather", "finish": "Semi-aniline", "texture": "leather", "hex": "#8A5A33" },
-    { "name": "Brushed brass", "finish": "Hardware", "texture": "metal", "hex": "#B08D4F" },
-    { "name": "Charcoal carpet tile", "finish": "Loop pile", "texture": "carpet", "hex": "#3C3C3E" }
+    {
+      "name": "Oak veneer",
+      "finish": "Matt lacquer",
+      "texture": "wood",
+      "hex": "#B9895A"
+    },
+    {
+      "name": "Fluted oak panel",
+      "finish": "Wall cladding",
+      "texture": "fluted",
+      "hex": "#A87A4E"
+    },
+    {
+      "name": "Calacatta marble",
+      "finish": "Honed",
+      "texture": "marble",
+      "hex": "#EEECE9"
+    },
+    {
+      "name": "Terrazzo",
+      "finish": "Honed",
+      "texture": "terrazzo",
+      "hex": "#B7B1A8"
+    },
+    {
+      "name": "Herringbone wool",
+      "finish": "Upholstery",
+      "texture": "fabric",
+      "hex": "#CFCBC4"
+    },
+    {
+      "name": "Cognac leather",
+      "finish": "Semi-aniline",
+      "texture": "leather",
+      "hex": "#8A5A33"
+    },
+    {
+      "name": "Brushed brass",
+      "finish": "Hardware",
+      "texture": "metal",
+      "hex": "#B08D4F"
+    },
+    {
+      "name": "Charcoal carpet tile",
+      "finish": "Loop pile",
+      "texture": "carpet",
+      "hex": "#3C3C3E"
+    }
   ],
   "materials_flatlay": {
-    "prompt": "Top-down flat lay photograph of interior material samples on a plain white surface: matt oak veneer, fluted oak panel, honed Calacatta marble, honed terrazzo, light grey herringbone wool, cognac leather, a brushed brass bar handle and a charcoal carpet tile. Samples overlap slightly like a designer's material board, arranged loosely in a cluster with white space around it. Soft daylight from the top left, gentle natural shadows, true-to-life textures. No text, no labels, no hands, no other objects."
+    "prompt": "Top-down flat lay photograph of interior material samples: matt oak veneer, fluted oak panel, honed Calacatta marble, honed terrazzo, light grey herringbone wool, cognac leather, a brushed brass bar handle and a charcoal carpet tile. Samples overlap slightly like a designer's material board, arranged loosely in one cluster. Transparent background. Soft daylight from the top left, true-to-life textures. No text, no labels, no hands, no other objects."
   },
   "scenes": [
-    { "title": "Meeting room", "prompt": "Photograph of a meeting room in a boutique office. Round marble-top table on a pedestal base, oak wall panelling, three slim black pendant lights. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark." },
-    { "title": "Breakout lounge", "prompt": "Photograph of a breakout lounge in a boutique office. Curved built-in banquette, fluted oak wall with warm cove lighting, planting above. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark." },
-    { "title": "Planted reception", "prompt": "Photograph of a reception area in a boutique office. Low planters with ornamental grasses, oak joinery, warm indirect light. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark." },
-    { "title": "Terrace lounge", "prompt": "Photograph of a covered terrace lounge for an office. Soft outdoor sofas, round side tables, potted olive trees. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark." },
-    { "title": "Director's office", "prompt": "Photograph of a director's office. Oak desk, full-height oak shelving with warm LED strips, a leather task chair. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark." },
-    { "title": "Client lounge", "prompt": "Photograph of a client lounge in a boutique office. Ivory bouclé sofas facing each other, low travertine coffee table, warm cove ceiling, large window. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark." }
+    {
+      "title": "Meeting room",
+      "prompt": "Photograph of a meeting room in a boutique office. Round marble-top table on a pedestal base, oak wall panelling, three slim black pendant lights. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark."
+    },
+    {
+      "title": "Breakout lounge",
+      "prompt": "Photograph of a breakout lounge in a boutique office. Curved built-in banquette, fluted oak wall with warm cove lighting, planting above. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark."
+    },
+    {
+      "title": "Planted reception",
+      "prompt": "Photograph of a reception area in a boutique office. Low planters with ornamental grasses, oak joinery, warm indirect light. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark."
+    },
+    {
+      "title": "Terrace lounge",
+      "prompt": "Photograph of a covered terrace lounge for an office. Soft outdoor sofas, round side tables, potted olive trees. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark."
+    },
+    {
+      "title": "Director's office",
+      "prompt": "Photograph of a director's office. Oak desk, full-height oak shelving with warm LED strips, a leather task chair. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark."
+    },
+    {
+      "title": "Client lounge",
+      "prompt": "Photograph of a client lounge in a boutique office. Ivory bouclé sofas facing each other, low travertine coffee table, warm cove ceiling, large window. Warm minimal interior, natural oak, Calacatta marble, bouclé and brushed brass, soft warm daylight, realistic architectural photography. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark."
+    }
   ],
   "furniture": [
-    { "name": "Cognac lounge chair", "prompt": "Studio product photograph of a lounge chair: a deep cognac leather shell seat on slim black metal legs. Three-quarter front view, the whole piece in frame and centred, pure white background. Soft even studio light, faint contact shadow. No props, no text." },
-    { "name": "Curved bouclé sofa", "prompt": "Studio product photograph of a sofa: a curved three-seat sofa in ivory bouclé with two scatter cushions. Three-quarter front view, the whole piece in frame and centred, pure white background. Soft even studio light, faint contact shadow. No props, no text." },
-    { "name": "Travertine coffee tables", "prompt": "Studio product photograph of a pair of nesting coffee tables: organic-shaped tops on cylindrical legs, all in honed cream travertine. Three-quarter front view, the whole piece in frame and centred, pure white background. Soft even studio light, faint contact shadow. No props, no text." },
-    { "name": "Bouclé pouf", "prompt": "Studio product photograph of a pouf: a round grey-flecked bouclé pouf on thin black metal legs. Three-quarter front view, the whole piece in frame and centred, pure white background. Soft even studio light, faint contact shadow. No props, no text." },
-    { "name": "Executive desk", "prompt": "Studio product photograph of an executive desk: oak top with a waterfall leg on one side and a pale grey lacquered modesty panel. Three-quarter front view, the whole piece in frame and centred, pure white background. Soft even studio light, faint contact shadow. No props, no text." }
+    {
+      "name": "Cognac lounge chair",
+      "prompt": "Studio product photograph of a lounge chair: a deep cognac leather shell seat on slim black metal legs. Three-quarter front view, the whole piece in frame and centred with only a small margin, transparent background. Soft even studio light, faint contact shadow. No props, no text."
+    },
+    {
+      "name": "Curved bouclé sofa",
+      "prompt": "Studio product photograph of a sofa: a curved three-seat sofa in ivory bouclé with two scatter cushions. Three-quarter front view, the whole piece in frame and centred with only a small margin, transparent background. Soft even studio light, faint contact shadow. No props, no text."
+    },
+    {
+      "name": "Travertine coffee tables",
+      "prompt": "Studio product photograph of a pair of nesting coffee tables: organic-shaped tops on cylindrical legs, all in honed cream travertine. Three-quarter front view, the whole piece in frame and centred with only a small margin, transparent background. Soft even studio light, faint contact shadow. No props, no text."
+    },
+    {
+      "name": "Bouclé pouf",
+      "prompt": "Studio product photograph of a pouf: a round grey-flecked bouclé pouf on thin black metal legs. Three-quarter front view, the whole piece in frame and centred with only a small margin, transparent background. Soft even studio light, faint contact shadow. No props, no text."
+    },
+    {
+      "name": "Executive desk",
+      "prompt": "Studio product photograph of an executive desk: oak top with a waterfall leg on one side and a pale grey lacquered modesty panel. Three-quarter front view, the whole piece in frame and centred with only a small margin, transparent background. Soft even studio light, faint contact shadow. No props, no text."
+    }
   ]
 }

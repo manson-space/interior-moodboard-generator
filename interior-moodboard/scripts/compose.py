@@ -22,6 +22,7 @@ import math
 import mimetypes
 import random
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -74,6 +75,36 @@ def shade(hex_color: str, amount: float) -> str:
         round(c + (target - c) * abs(amount)) for c in rgb(hex_color))
 
 
+def image_size(data: bytes) -> tuple[int, int] | None:
+    """Pixel size of a PNG, JPEG or WebP, or None for anything else."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF or data[i + 1] == 0xFF:
+                i += 1
+                continue
+            if data[i + 1] in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                               0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                height, width = struct.unpack(">HH", data[i + 5:i + 9])
+                return width, height
+            i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            return (1 + int.from_bytes(data[24:27], "little"),
+                    1 + int.from_bytes(data[27:30], "little"))
+        if chunk == b"VP8 ":
+            width, height = struct.unpack("<HH", data[26:30])
+            return width & 0x3FFF, height & 0x3FFF
+        if chunk == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return None
+
+
 def load_spec(path: Path) -> dict:
     try:
         spec = json.loads(path.read_text(encoding="utf-8"))
@@ -110,8 +141,8 @@ class Composer:
         self.notes: list[str] = []    # other problems worth reporting
         self._ids = 0
 
-    def image(self, rel: str | None, slot: str) -> str | None:
-        """Return the image as a data URI, or None when there isn't a usable one."""
+    def load(self, rel: str | None, slot: str) -> tuple[str, tuple[int, int] | None] | None:
+        """Return (data URI, pixel size) for a usable image, or None."""
         if not rel:
             return None
         path = (self.base / rel).resolve()
@@ -120,10 +151,19 @@ class Composer:
         elif not path.is_file():
             self.notes.append(f"{slot}: file not found: {rel}")
         else:
+            data = path.read_bytes()
             mime = mimetypes.guess_type(path.name)[0] or "image/png"
-            return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode()}"
+            try:
+                size = image_size(data)
+            except (struct.error, IndexError):  # truncated or unusual file
+                size = None
+            return f"data:{mime};base64,{base64.b64encode(data).decode()}", size
         self.missing.append(slot)
         return None
+
+    def image(self, rel: str | None, slot: str) -> str | None:
+        loaded = self.load(rel, slot)
+        return loaded[0] if loaded else None
 
     def swatch(self, texture: str, hex_color: str, seed: str) -> str:
         """Inline SVG that suggests a material sample in the given colour."""
@@ -264,14 +304,20 @@ class Composer:
         out = []
         for piece in pieces:
             name = piece.get("name") or "Furniture"
-            src = self.image(piece.get("image"), f"furniture: {name}")
-            if src:
+            loaded = self.load(piece.get("image"), f"furniture: {name}")
+            # Wider images get a wider share of the row, so a sofa outsizes a pouf.
+            grow = 1.0
+            if loaded:
+                src, size = loaded
+                if size and size[1]:
+                    grow = min(max(size[0] / size[1], 0.6), 2.2)
                 face = f'<img class="blend" src="{src}" alt="{esc(name)}">'
             else:
                 if not piece.get("image"):
                     self.missing.append(f"furniture: {name}")
                 face = '<div class="todo"><span>Image to add</span></div>'
-            out.append(f'<figure class="piece">{face}<figcaption>{esc(name)}</figcaption></figure>')
+            out.append(f'<figure class="piece" style="flex-grow:{grow:.2f}">{face}'
+                       f'<figcaption>{esc(name)}</figcaption></figure>')
         return "".join(out)
 
 

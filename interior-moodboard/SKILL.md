@@ -50,8 +50,8 @@ Check which case applies before generating anything.
 
 This covers Codex `image_gen`, ChatGPT image generation and Grok Imagine.
 
-1. **Generate the material flat-lay first.** If the tool accepts reference images, attach it and the user's reference photos when you generate each scene. This keeps the scenes consistent.
-2. **Generate the furniture with a transparent background,** or on pure white if transparency isn't supported. The board blends white away.
+1. **Generate the material flat-lay first,** on a transparent background if the tool supports it. If the tool accepts reference images, attach it and the user's reference photos when you generate each scene. This keeps the scenes consistent.
+2. **Generate the furniture with a transparent background,** or on pure white if transparency isn't supported. The board blends white away. Use 3:2 for wide pieces and 1:1 for compact ones.
 3. **Generate one image per slot,** and save each to the filename given in `references/image-prompts.md` inside `board/assets/`. Set the slot's `image` path in the spec.
 4. **Copy files the tool saved elsewhere into `board/assets/`.** For example, Codex saves under `$CODEX_HOME/generated_images/`.
 

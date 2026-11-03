@@ -62,7 +62,9 @@ docs/PLAN.md                 this file
 
 ### Phase 0: prove each platform
 
-- [ ] **Codex:** `image_gen` makes a usable material flat-lay, transparent furniture and consistent scenes, and the files can be copied into `board/assets/`.
+- [x] **Codex:** `image_gen` makes a usable material flat-lay, transparent furniture and consistent scenes, and the files can be copied into `board/assets/`. Tested 2026-11-04 on a ChatGPT login with no API key: all 13 images for the example board took about 12 minutes over two runs.
+  - **Transparent backgrounds work** for the flat-lay and furniture. The first flat-lay, asked for on white, came back light grey and showed as a box on the board, so prompts now ask for transparent.
+  - **Board size:** with every PNG embedded, `board.html` is about 38 MB. Phase 2 needs a lighter option, such as linking `assets/` instead of embedding, or downscaling images first.
 - [ ] **Claude Code:** the draft board looks intentional, and the SVG line drawings are good enough to keep.
 - [ ] **claude.ai:** the skill uploads, and `compose.py` runs in the sandbox with network access off.
 - [ ] **ChatGPT:** check skill availability on the plans people actually use. Check whether generated images can reach the sandbox so `compose.py` can use them.
