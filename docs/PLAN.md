@@ -84,7 +84,7 @@ Record what works, what the board looks like, and the usage cost per board on ea
 ### Phase 1: MVP skill
 
 - Interview, spec, per-slot images and compose, end to end on Codex and Claude Code.
-- One A3 landscape template, matching the reference board's layout.
+- One A3 landscape template for materials, scenes and furniture.
 
 ### Phase 2: quality
 
@@ -97,7 +97,7 @@ Record what works, what the board looks like, and the usage cost per board on ea
 
 - Verified install steps for each platform in the README.
 - Release zips on GitHub Releases.
-- Choose a licence (MIT is the usual choice), then make the repo public.
+- MIT licence and a public residential example with seven generated images.
 - Turn on GitHub secret scanning and push protection once the repo is public. They're free for public repos.
 
 ## Reference projects

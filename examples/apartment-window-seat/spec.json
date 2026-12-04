@@ -48,34 +48,41 @@
     }
   ],
   "materials_flatlay": {
-    "prompt": "Top-down arrangement of Oiled Pale ash, Plain weave Moss linen, Matt Chalk plaster, Honed Grey limestone. Soft side light, transparent background, no lettering."
+    "prompt": "Top-down arrangement of Oiled Pale ash, Plain weave Moss linen, Matt Chalk plaster, Honed Grey limestone. Soft side light, transparent background, no lettering.",
+    "image": "visuals/materials-flatlay.png"
   },
   "scenes": [
     {
       "title": "Window seat",
-      "prompt": "Show an ash window bench with moss cushions and open book storage below. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text."
+      "prompt": "Show an ash window bench with moss cushions and open book storage below. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text.",
+      "image": "visuals/scene-1.jpg"
     },
     {
       "title": "Supper for two",
-      "prompt": "Show the drop-leaf dining table unfolded beside the bench with two timber chairs. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text."
+      "prompt": "Show the drop-leaf dining table unfolded beside the bench with two timber chairs. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text.",
+      "image": "visuals/scene-2.jpg"
     },
     {
       "title": "Reading light",
-      "prompt": "Show the folded table and a single wall light over the open book at dusk. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text."
+      "prompt": "Show the folded table and a single wall light over the open book at dusk. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text.",
+      "image": "visuals/scene-3.jpg"
     }
   ],
   "furniture": [
     {
       "name": "Window bench",
-      "prompt": "Studio product photograph of an ash storage bench with a moss linen cushion. Three-quarter view, full object in frame, transparent background, no text."
+      "prompt": "Studio product photograph of an ash storage bench with a moss linen cushion. Three-quarter view, full object in frame, transparent background, no text.",
+      "image": "visuals/furniture-1.png"
     },
     {
       "name": "Drop-leaf table",
-      "prompt": "Studio product photograph of a slim pale ash table with a hinged leaf. Three-quarter view, full object in frame, transparent background, no text."
+      "prompt": "Studio product photograph of a slim pale ash table with a hinged leaf. Three-quarter view, full object in frame, transparent background, no text.",
+      "image": "visuals/furniture-2.png"
     },
     {
       "name": "Reading light",
-      "prompt": "Studio product photograph of a small chalk-coloured adjustable wall lamp. Three-quarter view, full object in frame, transparent background, no text."
+      "prompt": "Studio product photograph of a small chalk-coloured adjustable wall lamp. Three-quarter view, full object in frame, transparent background, no text.",
+      "image": "visuals/furniture-3.png"
     }
   ]
 }

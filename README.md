@@ -1,6 +1,10 @@
-# Interior Moodboard Generator
+# Interior Moodboard Generator — an Agent Skill for interior design
 
 Turn an interior design brief into an A3 mood board you can discuss, revise and present. Start with a room, the people who use it and a decision you need to make. The skill brings a colour palette, material finishes, lighting, key pieces and views of the space onto one page. Add a floor plan or site photos when you have them.
+
+![Residential mood board with ash and moss linen samples, furniture cutouts and three views of a window seat used for coffee, dining and reading](examples/apartment-window-seat/preview.jpg)
+
+**A room for two rituals.** The apartment example includes seven AI-generated concept images: a material flat-lay, three views of the room and three furniture or lighting cutouts. Build it from the supplied files with Python 3.10+ and no image-generation account.
 
 A good brief can be as small as “help me choose finishes for a reading nook”. For a larger project, name the moments that matter: guests arriving at a hotel, children choosing books in a library, or shoppers trying on jewellery at a counter. For a mixed-use interior, describe how the activities share the space. The scenes and objects follow your brief.
 
@@ -12,7 +16,7 @@ A good brief can be as small as “help me choose finishes for a reading nook”
 | Neighbourhood bakery | Connect bread selection, coffee pickup and a window perch through the counter finishes, shelving and stools. | [Bakery counter](examples/bakery-counter/spec.json) |
 | Office fit-out | Carry one palette through meeting, reception and lounge areas while giving each a distinct use. | [Warm minimal office](examples/office-warm-minimal/spec.json) |
 
-Each example is an editable brief with image prompts. Build it as supplied to see the palette, drawn material samples and composition. Add your own photography or generate the suggested images to fill the scene and furniture slots.
+The apartment renders with all seven images. The bakery and office examples include editable briefs and image prompts. Their first render shows the palette and drawn material samples; add photography or generated images to complete those boards.
 
 ## What to put in your brief
 
@@ -27,7 +31,7 @@ Describe who uses the space, what they do there, what should stay and what you w
 
 | Format | File | Notes |
 |---|---|---|
-| HTML | `board.html` | Always made. One self-contained file that opens in any browser. |
+| HTML | `board.html` | Always made. Images are embedded; the layout uses fallback fonts when Google Fonts is unavailable. |
 | PDF | `board.pdf` | A3 landscape, printed from the HTML by Chrome, Edge, Brave or Chromium |
 | PNG | `board.png` | 3176 × 2246 px, made the same way |
 | PPTX | `board.pptx` | One editable A3 slide for PowerPoint, Keynote or Google Slides; every element is its own shape |
@@ -40,15 +44,14 @@ The skill uses the image tools available in your assistant. When it can generate
 
 ## Install
 
-Platform setup is still being verified. The skill is the [`interior-moodboard/`](interior-moodboard) folder.
+Download the source ZIP from the green **Code** menu and extract it, or clone the repository. The skill to copy is the [`interior-moodboard/`](interior-moodboard) folder.
 
 | Platform | How |
 |---|---|
 | Claude Code | Copy the folder to `~/.claude/skills/` |
 | Codex | Copy the folder to `~/.codex/skills/` |
-| Grok Build | Copy the folder to `~/.grok/skills/` |
-| claude.ai, ChatGPT | Zip the folder and upload it in the app's Skills settings |
-| Grok Bot | To be confirmed |
+| Grok Build (installation unverified) | Copy the folder to `~/.grok/skills/` |
+| Other skills-compatible hosts | Where custom skill upload and code execution are available, import the skill folder using the host’s setup instructions. |
 
 ## Use
 
@@ -71,3 +74,7 @@ Turn on the secret check once per clone. It blocks commits that contain keys, to
 ```bash
 git config core.hooksPath .githooks
 ```
+
+## Licence and example imagery
+
+[MIT License](LICENSE). The residential visuals were generated for this fictional example. They illustrate a design concept; furniture pieces have no associated product listings.
