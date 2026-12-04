@@ -12,7 +12,7 @@ Pick the closest recipe, then adapt it to the brief and any brand colours.
 
 ## Warm minimal
 
-A good default for offices and homes.
+Use for briefs that call for restrained forms, warm neutrals and tactile finishes.
 
 - **Mood:** calm, tactile, quietly premium
 - **Palette:**
@@ -103,7 +103,7 @@ A good default for offices and homes.
 - **Lighting:** 3000K, exposed track, cage or enamel pendants
 - **Avoid:** pastels, delicate fabrics
 
-## Biophilic workplace
+## Biophilic interiors
 
 - **Mood:** fresh, restorative, daylight-led
 - **Palette:**

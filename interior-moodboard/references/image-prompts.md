@@ -40,7 +40,7 @@ Use a transparent background when the tool supports it; Codex `image_gen` does. 
 - **Shape:** landscape 4:3. The board crops each photo to fit its frame.
 
 ```text
-Photograph of a {area, such as client lounge} in a {space type}. {2-3 key elements: furniture, joinery, lighting}. {Style line}. Eye-level view, 24-35mm lens, natural light, uncluttered, no people, no text, no watermark.
+Photograph of a {zone or detail named in the brief} in a {space type and activity}. {2-3 key elements: furniture, joinery, lighting}. {Style line}. Eye-level view, 24-35mm lens, {lighting appropriate to the brief}, uncluttered, no people, no text, no watermark.
 ```
 
 ## Single material sample (optional)

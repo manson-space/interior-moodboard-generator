@@ -1,6 +1,6 @@
 ---
 name: interior-moodboard
-description: Create an interior design mood board from a client brief, laid out on one A3 page with concept text, colour palette, material samples, floor plan, inspiration photos and furniture pieces, delivered as HTML, PDF, PNG or an editable PowerPoint slide. Use when someone asks for a mood board, material board, concept board or design direction for an office, home, shop, restaurant or hotel. Needs no API key. It uses the platform's own image generator when there is one, and the user's photos plus code-drawn samples when there isn't.
+description: Create an interior design mood board from a client brief, laid out on one A3 page with concept text, colour palette, material samples, floor plan, inspiration photos and furniture pieces, delivered as HTML, PDF, PNG or an editable PowerPoint slide. Use when someone asks for a mood board, material board, concept board or design direction for any interior, from a single room to a mixed-use venue. Needs no API key. It uses the platform's own image generator when there is one, and the user's photos plus code-drawn samples when there isn't.
 ---
 
 # Interior mood board
@@ -20,7 +20,7 @@ All paths below are relative to the user's working folder, except `scripts/`, `r
 
 Ask at most one round of questions, and only for what's missing:
 
-- **Space:** type (office, home, retail, F&B, hotel), rough size, and the key areas to show (reception, meeting room, lounge and so on).
+- **Space:** what the space is for, who uses it, and which activities or views the board should show. Use the user’s own category, including hybrid spaces. For a single room, show different views or details of that room.
 - **Direction:** style or mood words, colours to use or avoid, and brand colours.
 - **Must-haves:** materials, furniture or features they insist on.
 - **Inputs:** a floor plan, photos of the site, reference images they like, and products already chosen.
@@ -39,14 +39,14 @@ If the user says "just go", choose sensible defaults and say which ones you chos
 
 Create `board/spec.json` following `references/spec-schema.json`.
 
-- **Start from a style.** Pick the closest recipe in `references/styles.md` and adapt it to the brief. Keep its 60/30/10 colour balance and use at most one accent metal.
+- **Start from a style.** Pick the closest recipe in `references/styles.md` and adapt it to the brief. Use its palette as a starting point. The brief takes precedence when an existing finish, collection, brand or cultural reference sets the direction.
 - **Fill each section:**
   - `title`
   - `concept`: 40–80 words saying why these choices suit this client
   - 4–6 `palette` colours
   - 4–8 `materials`, each with a `texture` key from the schema
-  - 3–6 `scenes`, one per key area
-  - 3–6 `furniture` pieces
+  - 3–6 `scenes` drawn from the brief: zones, views or details
+  - 3–6 relevant pieces in `furniture`, including fixtures, lighting, shelving or display objects when those define the space
 - **Write a prompt for every image slot** (the flat-lay, each scene and each furniture piece), using `references/image-prompts.md`. Repeat the same style line in every scene prompt, so the photos look like one project.
 - **Floor plan:** if the user gave one, copy it to `board/assets/floor-plan.<ext>` and set `floor_plan.image`.
 

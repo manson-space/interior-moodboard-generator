@@ -1,0 +1,81 @@
+{
+  "project": "Example · Neighbourhood bakery",
+  "title": "Bread on display",
+  "style": "Warm contemporary bakery",
+  "concept": "The counter follows the morning routine from choosing a loaf to collecting a coffee. Pale terrazzo catches pastry crumbs in the light, while a dark menu rail gives the wall a clear edge. Rust-coloured stools mark a short window counter where customers can pause with a view back to the bread shelves.",
+  "palette": [
+    {
+      "name": "Pale terrazzo",
+      "hex": "#DFD8C8"
+    },
+    {
+      "name": "Rust enamel",
+      "hex": "#A04D38"
+    },
+    {
+      "name": "Beech",
+      "hex": "#C89B70"
+    },
+    {
+      "name": "Dark steel",
+      "hex": "#44423F"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Pale terrazzo",
+      "hex": "#DFD8C8",
+      "texture": "terrazzo",
+      "finish": "Honed"
+    },
+    {
+      "name": "Rust enamel",
+      "hex": "#A04D38",
+      "texture": "paint",
+      "finish": "Satin"
+    },
+    {
+      "name": "Beech",
+      "hex": "#C89B70",
+      "texture": "wood",
+      "finish": "Oiled"
+    },
+    {
+      "name": "Dark steel",
+      "hex": "#44423F",
+      "texture": "metal",
+      "finish": "Brushed"
+    }
+  ],
+  "materials_flatlay": {
+    "prompt": "Top-down arrangement of Honed Pale terrazzo, Satin Rust enamel, Oiled Beech, Brushed Dark steel. Soft side light, transparent background, no lettering."
+  },
+  "scenes": [
+    {
+      "title": "Bread display",
+      "prompt": "Look along three shallow beech bread shelves towards the pale terrazzo counter. Warm contemporary bakery. Use Pale terrazzo, Rust enamel, Beech, Dark steel. Architectural photograph, no text."
+    },
+    {
+      "title": "Coffee pickup",
+      "prompt": "Frame the pickup ledge and dark rail beside a small espresso machine. Warm contemporary bakery. Use Pale terrazzo, Rust enamel, Beech, Dark steel. Architectural photograph, no text."
+    },
+    {
+      "title": "Window perch",
+      "prompt": "Look along the timber window counter with rust stools in low morning sun. Warm contemporary bakery. Use Pale terrazzo, Rust enamel, Beech, Dark steel. Architectural photograph, no text."
+    }
+  ],
+  "furniture": [
+    {
+      "name": "Bread rack",
+      "prompt": "Studio product photograph of a freestanding slatted beech bread rack. Three-quarter view, full object in frame, transparent background, no text."
+    },
+    {
+      "name": "Counter stool",
+      "prompt": "Studio product photograph of a rust enamel backless stool with a circular seat. Three-quarter view, full object in frame, transparent background, no text."
+    },
+    {
+      "name": "Display riser",
+      "prompt": "Studio product photograph of a low pale terrazzo pastry display plinth. Three-quarter view, full object in frame, transparent background, no text."
+    }
+  ]
+}

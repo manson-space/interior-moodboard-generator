@@ -1,10 +1,24 @@
 # Interior Moodboard Generator
 
-An [Agent Skill](https://agentskills.io) that turns a client brief into a printable interior design mood board: concept text, colour palette, material samples, floor plan, inspiration photos and furniture, laid out on one A3 page.
+Turn an interior design brief into an A3 mood board you can discuss, revise and present. Start with a room, the people who use it and a decision you need to make. The skill brings a colour palette, material finishes, lighting, key pieces and views of the space onto one page. Add a floor plan or site photos when you have them.
 
-**No API keys and no server.** It runs on your own Codex, Claude, ChatGPT or Grok account, using whatever that account can already do.
+A good brief can be as small as “help me choose finishes for a reading nook”. For a larger project, name the moments that matter: guests arriving at a hotel, children choosing books in a library, or shoppers trying on jewellery at a counter. For a mixed-use interior, describe how the activities share the space. The scenes and objects follow your brief.
 
-> Status: early. Install steps below are still being checked on each platform (see [docs/PLAN.md](docs/PLAN.md)).
+## Explore three example boards
+
+| Brief | Design decision | Editable example |
+|---|---|---|
+| Apartment living and dining room | Give two people space to eat while keeping a window seat free for reading. Compare ash, moss linen and limestone. | [Apartment with a window seat](examples/apartment-window-seat/spec.json) |
+| Neighbourhood bakery | Connect bread selection, coffee pickup and a window perch through the counter finishes, shelving and stools. | [Bakery counter](examples/bakery-counter/spec.json) |
+| Office fit-out | Carry one palette through meeting, reception and lounge areas while giving each a distinct use. | [Warm minimal office](examples/office-warm-minimal/spec.json) |
+
+Each example is an editable brief with image prompts. Build it as supplied to see the palette, drawn material samples and composition. Add your own photography or generate the suggested images to fill the scene and furniture slots.
+
+## What to put in your brief
+
+Describe who uses the space, what they do there, what should stay and what you want to explore. A favourite material, an existing chair or a description of the evening light gives the assistant something concrete to design around. You can use the same process for a home, shop, hotel, restaurant, school, clinic, gallery, workplace or a space that spans several uses.
+
+> Create a mood board for a ceramics workshop that becomes a shop at weekends. Keep the clay-marked workbench. Show how movable display shelves and warmer evening lighting could change the feel of the same room. I need an editable PowerPoint slide.
 
 ## What you get
 
@@ -20,16 +34,13 @@ An [Agent Skill](https://agentskills.io) that turns a client brief into a printa
 
 PDF and PNG need one of those browsers installed. Without one, open `board.html` and print it to PDF yourself.
 
-How complete the board is depends on your platform:
+## Images and plans
 
-| Platform | Images |
-|---|---|
-| Codex, ChatGPT, Grok | Generated with the platform's own image tool |
-| Claude | Claude can't generate images. You get your own photos, code-drawn material samples, and a prompt pack to paste into any image tool. Drop the results in and the board rebuilds. |
+The skill uses the image tools available in your assistant. When it can generate images, it prepares matching material, scene and object views. Otherwise, use your own photos, the built-in material samples and the prompt pack for the remaining slots. The floor plan always comes from you. The skill requires no API key or hosted backend.
 
 ## Install
 
-The skill is the [`interior-moodboard/`](interior-moodboard) folder.
+Platform setup is still being verified. The skill is the [`interior-moodboard/`](interior-moodboard) folder.
 
 | Platform | How |
 |---|---|
@@ -43,14 +54,14 @@ The skill is the [`interior-moodboard/`](interior-moodboard) folder.
 
 Ask your assistant for a mood board, for example:
 
-> Make a mood board for a 300 m² office in Hong Kong. Warm minimal, oak and stone, a client lounge and an exec office. Here's the floor plan.
+> Make a mood board for a family living room. Keep our blue sofa, compare warm timber and wool finishes, and show a reading corner under the window. Export a PDF.
 
 It will ask about anything missing, write the spec, make or collect the images, and build the board.
 
 You can also build a board yourself from a spec:
 
 ```bash
-python3 interior-moodboard/scripts/compose.py examples/office-warm-minimal/spec.json --format pdf,png,pptx
+python3 interior-moodboard/scripts/compose.py examples/apartment-window-seat/spec.json --format pdf,png,pptx
 ```
 
 ## Contributing

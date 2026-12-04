@@ -92,7 +92,7 @@
       "type": "object",
       "required": ["title"],
       "properties": {
-        "title": { "type": "string", "description": "The area shown, such as Client lounge." },
+        "title": { "type": "string", "description": "The zone, view or detail shown, such as a window seat or a pastry counter." },
         "prompt": { "type": "string" },
         "image": { "type": "string" }
       }

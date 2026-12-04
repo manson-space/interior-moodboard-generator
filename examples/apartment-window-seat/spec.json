@@ -1,0 +1,81 @@
+{
+  "project": "Example · Apartment living and dining room",
+  "title": "A room for two rituals",
+  "style": "Quiet Japandi",
+  "concept": "Morning coffee and evening reading share the same window. A pale ash bench frames the daylight and holds books below its seat. A drop-leaf table opens for dinner, then folds clear of the walkway. Moss linen gives the reading corner colour without competing with the grain of the timber.",
+  "palette": [
+    {
+      "name": "Pale ash",
+      "hex": "#D8CBB7"
+    },
+    {
+      "name": "Moss linen",
+      "hex": "#718065"
+    },
+    {
+      "name": "Chalk plaster",
+      "hex": "#F1ECE2"
+    },
+    {
+      "name": "Grey limestone",
+      "hex": "#AAA69C"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Pale ash",
+      "hex": "#D8CBB7",
+      "texture": "wood",
+      "finish": "Oiled"
+    },
+    {
+      "name": "Moss linen",
+      "hex": "#718065",
+      "texture": "fabric",
+      "finish": "Plain weave"
+    },
+    {
+      "name": "Chalk plaster",
+      "hex": "#F1ECE2",
+      "texture": "paint",
+      "finish": "Matt"
+    },
+    {
+      "name": "Grey limestone",
+      "hex": "#AAA69C",
+      "texture": "stone",
+      "finish": "Honed"
+    }
+  ],
+  "materials_flatlay": {
+    "prompt": "Top-down arrangement of Oiled Pale ash, Plain weave Moss linen, Matt Chalk plaster, Honed Grey limestone. Soft side light, transparent background, no lettering."
+  },
+  "scenes": [
+    {
+      "title": "Window seat",
+      "prompt": "Show an ash window bench with moss cushions and open book storage below. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text."
+    },
+    {
+      "title": "Supper for two",
+      "prompt": "Show the drop-leaf dining table unfolded beside the bench with two timber chairs. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text."
+    },
+    {
+      "title": "Reading light",
+      "prompt": "Show the folded table and a single wall light over the open book at dusk. Quiet Japandi. Use Pale ash, Moss linen, Chalk plaster, Grey limestone. Architectural photograph, no text."
+    }
+  ],
+  "furniture": [
+    {
+      "name": "Window bench",
+      "prompt": "Studio product photograph of an ash storage bench with a moss linen cushion. Three-quarter view, full object in frame, transparent background, no text."
+    },
+    {
+      "name": "Drop-leaf table",
+      "prompt": "Studio product photograph of a slim pale ash table with a hinged leaf. Three-quarter view, full object in frame, transparent background, no text."
+    },
+    {
+      "name": "Reading light",
+      "prompt": "Studio product photograph of a small chalk-coloured adjustable wall lamp. Three-quarter view, full object in frame, transparent background, no text."
+    }
+  ]
+}
